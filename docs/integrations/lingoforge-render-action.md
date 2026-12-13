@@ -98,6 +98,16 @@ The fixture is a test input, not authorization to submit a paid render. A render
 - [ ] Evidence includes commit SHA, CI workflow/run/job, test logs, artifact/checksum, reviewer, and rollback/cancel procedure.
 - [ ] No production configuration or release gate is changed by this implementation.
 
-## Implementation note
+## Implementation status and repository ownership
 
-The currently discoverable GitHub source for the studio workflow is `thelingolegacy-blip/Kotton-code-engine`. A separate repository named `LINGOforge` was not discoverable during this change. The studio repository therefore carries this integration contract for review; the actual Command Center UI and server-side orchestration must be implemented in the canonical LINGOforge codebase once that repository is available.
+Canonical ownership is split across the existing repositories:
+
+- `thelingolegacy-blip/TheLingoLegacy` — LINGOforge control plane, protected gate manifest, and Forge CLI.
+- `thelingolegacy-blip/TheLingoLegacy-Web` — authenticated studio UI and server-side application integration.
+- `thelingolegacy-blip/Kotton-code-engine` — KottonsCode creative workflow and this integration contract.
+
+The Forge CLI now has a provider-free `media.render` preflight implementation on draft PR [#846](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/846). It validates private development/staging requests, hashes the immutable request, validates approval-to-quote binding, and enforces render lifecycle transitions. The KottonsCode fixture is included in that PR.
+
+**This is not yet an executable provider render.** No authenticated studio UI, server-side provider adapter, live quote retrieval, durable job store, provider submission/status/cancel, or artifact ingestion has been accepted. No provider credentials or credits are used by the preflight. The next implementation must be completed in the Web repository behind its existing authenticated identity boundary; it must not expose an unauthenticated render endpoint.
+
+The G02 hold, production block, and independent acceptance requirements remain unchanged.
